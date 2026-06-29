@@ -97,4 +97,19 @@ public class GitHubService {
             return Collections.emptyList();
         }
     }
+
+    public Map<String, Object> getRepositoryLanguages(String owner, String repo) {
+        log.debug("Fetching languages for repository: {}/{}", owner, repo);
+        try {
+            return webClient.get()
+                    .uri("/repos/{owner}/{repo}/languages", owner, repo)
+                    .retrieve()
+                    .onStatus(HttpStatusCode::is4xxClientError, response -> Mono.empty())
+                    .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
+                    .block();
+        } catch (Exception e) {
+            log.warn("Failed to get languages. Error: {}", e.getMessage(), e);
+            return Collections.emptyMap();
+        }
+    }
 }

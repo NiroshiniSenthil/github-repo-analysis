@@ -60,7 +60,15 @@ public class AnalysisService {
         }
 
         String description = (String) details.get("description");
-        String primaryLanguage = (String) details.get("language");
+        
+        // Fetch all languages used in the repository
+        Map<String, Object> languagesMap = gitHubService.getRepositoryLanguages(owner, repoName);
+        String primaryLanguage = null;
+        if (languagesMap != null && !languagesMap.isEmpty()) {
+            primaryLanguage = String.join(", ", languagesMap.keySet());
+        } else {
+            primaryLanguage = (String) details.get("language");
+        }
         
         String licenseName = null;
         if (details.containsKey("license") && details.get("license") instanceof Map) {

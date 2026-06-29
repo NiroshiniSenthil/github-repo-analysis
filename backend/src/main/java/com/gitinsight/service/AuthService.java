@@ -40,6 +40,13 @@ public class AuthService {
             throw new BadRequestException("Email is already registered");
         }
 
+        // Check if full name already exists (using findAll stream to avoid adding repository query methods)
+        boolean nameExists = userRepository.findAll().stream()
+                .anyMatch(u -> u.getFullName() != null && u.getFullName().trim().equalsIgnoreCase(request.getFullName().trim()));
+        if (nameExists) {
+            throw new BadRequestException("Full name is already registered");
+        }
+
         if (!request.getPassword().equals(request.getConfirmPassword())) {
             throw new BadRequestException("Passwords do not match");
         }

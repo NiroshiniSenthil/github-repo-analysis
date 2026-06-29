@@ -34,6 +34,12 @@ export default function Navbar() {
     setSuccess('');
     setLoading(true);
 
+    if (!oldPassword || !newPassword || !confirmNewPassword) {
+      setError('All password fields are required');
+      setLoading(false);
+      return;
+    }
+
     if (newPassword !== confirmNewPassword) {
       setError('New passwords do not match');
       setLoading(false);
@@ -73,8 +79,8 @@ export default function Navbar() {
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <div className="flex items-center">
-              <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-wider text-indigo-400">
-                <span className="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">GitInsight</span>
+              <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-wider text-cyan-400">
+                <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-500 bg-clip-text text-transparent theme-text-glow-cyan">GitInsight</span>
               </Link>
             </div>
 
@@ -84,7 +90,7 @@ export default function Navbar() {
                 <Link
                   to="/"
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive('/') ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                    isActive('/') ? 'text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 theme-glow-cyan' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                   }`}
                 >
                   <LayoutDashboard className="h-4 w-4" />
@@ -93,7 +99,7 @@ export default function Navbar() {
                 <Link
                   to="/history"
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive('/history') ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                    isActive('/history') ? 'text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 theme-glow-cyan' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                   }`}
                 >
                   <History className="h-4 w-4" />
@@ -103,7 +109,7 @@ export default function Navbar() {
                   <Link
                     to="/admin"
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      isActive('/admin') ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                      isActive('/admin') ? 'text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 theme-glow-cyan' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                     }`}
                   >
                     <ShieldAlert className="h-4 w-4" />
@@ -121,7 +127,7 @@ export default function Navbar() {
                   </div>
                   <button
                     onClick={() => setIsModalOpen(true)}
-                    className="p-2 text-slate-400 hover:text-indigo-400 hover:bg-slate-800/50 rounded-lg transition-colors"
+                    className="p-2 text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 rounded-lg transition-colors"
                     title="Change Password"
                   >
                     <Key className="h-4 w-4" />
@@ -145,7 +151,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   to="/auth?signup=true"
-                  className="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg text-sm font-medium transition-all shadow-lg shadow-indigo-600/30"
+                  className="bg-cyan-600 hover:bg-purple-600 px-4 py-2 rounded-lg text-sm font-medium transition-all shadow-lg shadow-cyan-600/20 hover:shadow-purple-600/30 hover:scale-[1.02]"
                 >
                   Sign Up
                 </Link>
@@ -171,7 +177,7 @@ export default function Navbar() {
               to="/"
               onClick={() => setIsMenuOpen(false)}
               className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium ${
-                isActive('/') ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                isActive('/') ? 'text-cyan-400 bg-cyan-500/10 border-l-2 border-cyan-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
               }`}
             >
               <LayoutDashboard className="h-5 w-5" />
@@ -181,7 +187,7 @@ export default function Navbar() {
               to="/history"
               onClick={() => setIsMenuOpen(false)}
               className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium ${
-                isActive('/history') ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                isActive('/history') ? 'text-cyan-400 bg-cyan-500/10 border-l-2 border-cyan-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
               }`}
             >
               <History className="h-5 w-5" />
@@ -192,7 +198,7 @@ export default function Navbar() {
                 to="/admin"
                 onClick={() => setIsMenuOpen(false)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium ${
-                  isActive('/admin') ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                  isActive('/admin') ? 'text-cyan-400 bg-cyan-500/10 border-l-2 border-cyan-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                 }`}
               >
                 <ShieldAlert className="h-5 w-5" />
@@ -210,7 +216,7 @@ export default function Navbar() {
                   setIsMenuOpen(false);
                   setIsModalOpen(true);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-slate-300 hover:text-indigo-400 border border-slate-800 hover:border-indigo-500/30 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-slate-300 hover:text-cyan-400 border border-slate-800 hover:border-cyan-500/30 rounded-lg transition-colors"
               >
                 <Key className="h-3.5 w-3.5" />
                 Change Password
@@ -248,7 +254,7 @@ export default function Navbar() {
               <X className="h-5 w-5" />
             </button>
             <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <Key className="text-indigo-400 h-5 w-5" />
+              <Key className="text-cyan-400 h-5 w-5" />
               Change Password
             </h3>
 
@@ -263,7 +269,7 @@ export default function Navbar() {
               </div>
             )}
 
-            <form onSubmit={handlePasswordChange} className="space-y-4">
+            <form onSubmit={handlePasswordChange} className="space-y-4" noValidate>
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-1">Old Password</label>
                 <div className="relative">
@@ -271,7 +277,7 @@ export default function Navbar() {
                     type={showOldPassword ? 'text' : 'password'}
                     value={oldPassword}
                     onChange={(e) => setOldPassword(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-lg pl-3.5 pr-10 py-2 text-white outline-none transition-all"
+                    className="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 rounded-lg pl-3.5 pr-10 py-2 text-white outline-none transition-all"
                     required
                   />
                   <button
@@ -290,7 +296,7 @@ export default function Navbar() {
                     type={showNewPassword ? 'text' : 'password'}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-lg pl-3.5 pr-10 py-2 text-white outline-none transition-all"
+                    className="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 rounded-lg pl-3.5 pr-10 py-2 text-white outline-none transition-all"
                     required
                   />
                   <button
@@ -309,7 +315,7 @@ export default function Navbar() {
                     type={showConfirmNewPassword ? 'text' : 'password'}
                     value={confirmNewPassword}
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-lg pl-3.5 pr-10 py-2 text-white outline-none transition-all"
+                    className="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 rounded-lg pl-3.5 pr-10 py-2 text-white outline-none transition-all"
                     required
                   />
                   <button
@@ -342,7 +348,7 @@ export default function Navbar() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-600/50 px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors flex items-center gap-1"
+                  className="bg-cyan-600 hover:bg-purple-600 disabled:bg-cyan-600/50 px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors flex items-center gap-1 hover:shadow-lg hover:shadow-purple-500/20"
                 >
                   {loading ? 'Updating...' : 'Update Password'}
                 </button>

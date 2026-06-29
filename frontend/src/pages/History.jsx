@@ -12,6 +12,19 @@ export default function History() {
   const [error, setError] = useState('');
   const [deleteLoading, setDeleteLoading] = useState(null);
 
+  // Custom modal states
+  const [confirmModal, setConfirmModal] = useState({
+    isOpen: false,
+    title: '',
+    message: '',
+    onConfirm: null,
+  });
+  const [alertModal, setAlertModal] = useState({
+    isOpen: false,
+    title: '',
+    message: '',
+  });
+
   const fetchHistory = async (query = '') => {
     try {
       setLoading(true);
@@ -39,18 +52,27 @@ export default function History() {
     navigate('/results', { state: { report: record } });
   };
 
-  const handleDelete = async (id, e) => {
-    e.stopPropagation(); // Avoid triggering row view details click
-    if (!window.confirm('Are you sure you want to delete this repository analysis from your history?')) {
-      return;
-    }
+  const handleDeleteClick = (id, e) => {
+    e.stopPropagation();
+    setConfirmModal({
+      isOpen: true,
+      title: 'Delete Analysis Record',
+      message: 'Are you sure you want to delete this repository analysis from your history?',
+      onConfirm: () => executeDelete(id),
+    });
+  };
 
+  const executeDelete = async (id) => {
     setDeleteLoading(id);
     try {
       await API.delete(`/history/${id}`);
       setHistory(history.filter((item) => item.id !== id));
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to delete record.');
+      setAlertModal({
+        isOpen: true,
+        title: 'Error Deleting Record',
+        message: err.response?.data?.message || 'Failed to delete record.',
+      });
     } finally {
       setDeleteLoading(null);
     }
@@ -106,7 +128,7 @@ export default function History() {
                   onClick={() => setStatusFilter(pill.value)}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
                     statusFilter === pill.value
-                      ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/20'
+                      ? 'bg-cyan-600 border-cyan-500 text-white shadow-lg shadow-cyan-600/20 theme-glow-cyan'
                       : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -130,12 +152,12 @@ export default function History() {
                   }
                 }}
                 placeholder="Search by repo or owner name..."
-                className="w-full bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl pl-10 pr-4 py-2 text-white outline-none transition-all placeholder:text-slate-600 text-sm"
+                className="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 rounded-xl pl-10 pr-4 py-2 text-white outline-none transition-all placeholder:text-slate-600 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-xl text-sm font-medium text-white transition-colors"
+              className="bg-cyan-600 hover:bg-purple-600 px-4 py-2 rounded-xl text-sm font-medium text-white transition-colors hover:shadow-lg hover:shadow-purple-500/20"
             >
               Search
             </button>
@@ -152,7 +174,7 @@ export default function History() {
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin mb-4" />
+            <div className="w-10 h-10 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin mb-4" />
             <p className="text-slate-400 text-sm">Loading history records...</p>
           </div>
         ) : history.length === 0 ? (
@@ -162,7 +184,7 @@ export default function History() {
             <p className="text-sm text-slate-400 max-w-sm mx-auto mb-6">Enter a repository URL on the dashboard to generate your first quality report card.</p>
             <button
               onClick={() => navigate('/')}
-              className="bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-colors"
+              className="bg-cyan-600 hover:bg-purple-600 px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-colors hover:shadow-lg hover:shadow-purple-500/20"
             >
               Analyze Now
             </button>
@@ -173,7 +195,7 @@ export default function History() {
               <div
                 key={record.id}
                 onClick={() => handleViewDetails(record)}
-                className="glass-panel glass-panel-hover p-6 rounded-2xl border border-slate-800 cursor-pointer transition-all flex flex-col justify-between group"
+                className="layout-highlight-panel p-6 rounded-2xl cursor-pointer transition-all flex flex-col justify-between group"
               >
                 <div>
                   {/* Top Bar */}
@@ -188,7 +210,7 @@ export default function History() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base font-bold text-white group-hover:text-indigo-400 transition-colors break-all mb-1">
+                  <h3 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors break-all mb-1">
                     {record.repoOwner} / {record.repoName}
                   </h3>
                   <p className="text-xs text-slate-400 line-clamp-2 mb-4">
@@ -211,14 +233,14 @@ export default function History() {
 
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={(e) => handleDelete(record.id, e)}
+                      onClick={(e) => handleDeleteClick(record.id, e)}
                       disabled={deleteLoading === record.id}
                       className="p-2 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors"
                       title="Delete Record"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
-                    <span className="p-2 text-slate-400 group-hover:text-indigo-400 rounded-lg transition-colors">
+                    <span className="p-2 text-slate-400 group-hover:text-cyan-400 rounded-lg transition-colors">
                       <ExternalLink className="h-4 w-4" />
                     </span>
                   </div>
@@ -235,6 +257,65 @@ export default function History() {
         )}
 
       </div>
+
+      {/* Custom Confirmation Modal */}
+      {confirmModal.isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-md border border-slate-800 bg-slate-900 rounded-2xl shadow-2xl p-6 relative">
+            <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <AlertCircle className="text-cyan-400 h-5 w-5" />
+              {confirmModal.title || 'Confirm Action'}
+            </h3>
+            <p className="text-sm text-slate-300 my-4 leading-relaxed">
+              {confirmModal.message}
+            </p>
+            <div className="flex justify-end gap-3 mt-6">
+              <button
+                type="button"
+                onClick={() => setConfirmModal({ ...confirmModal, isOpen: false })}
+                className="px-4 py-2 border border-slate-800 hover:border-slate-700 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (confirmModal.onConfirm) confirmModal.onConfirm();
+                  setConfirmModal({ ...confirmModal, isOpen: false });
+                }}
+                className="bg-cyan-600 hover:bg-purple-600 px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Alert Modal */}
+      {alertModal.isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-md border border-slate-800 bg-slate-900 rounded-2xl shadow-2xl p-6 relative">
+            <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <AlertCircle className="text-rose-500 h-5 w-5" />
+              {alertModal.title || 'Notification'}
+            </h3>
+            <p className="text-sm text-slate-300 my-4 leading-relaxed">
+              {alertModal.message}
+            </p>
+            <div className="flex justify-end mt-6">
+              <button
+                type="button"
+                onClick={() => setAlertModal({ ...alertModal, isOpen: false })}
+                className="bg-cyan-600 hover:bg-purple-600 px-5 py-2 rounded-lg text-sm font-medium text-white transition-colors"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

@@ -16,7 +16,7 @@ export default function Results() {
           <p className="text-sm text-slate-400 mb-6">You either refreshed the page or reached this route directly without analyzing a repository first.</p>
           <button
             onClick={() => navigate('/')}
-            className="w-full bg-indigo-600 hover:bg-indigo-500 py-2.5 rounded-xl font-medium text-white transition-colors"
+            className="w-full bg-cyan-600 hover:bg-purple-600 py-3 rounded-xl font-bold text-white transition-colors hover:shadow-lg hover:shadow-purple-500/20"
           >
             Go to Landing Page
           </button>
@@ -81,10 +81,10 @@ export default function Results() {
             />
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-2xl font-black text-white">{score}<span className="text-xs text-slate-500">/100</span></span>
+            <span className="text-3xl font-black text-white theme-text-glow-cyan">{score}<span className="text-sm text-slate-400">/100</span></span>
           </div>
         </div>
-        <span className="text-xs font-semibold text-slate-400 tracking-wider uppercase mt-3">{label}</span>
+        <span className="text-sm font-bold text-slate-300 tracking-wider uppercase mt-3">{label}</span>
       </div>
     );
   };
@@ -102,14 +102,14 @@ export default function Results() {
         </button>
 
         {/* Header Title Section */}
-        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800/80 mb-8 bg-slate-900/40 backdrop-blur-md">
+        <div className="layout-highlight-panel p-6 sm:p-8 rounded-3xl mb-8 backdrop-blur-md">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div className="space-y-2">
-              <span className="text-xs font-bold text-indigo-400 tracking-widest uppercase">Repository Analysis Report</span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight break-all">
+            <div className="space-y-2.5">
+              <span className="text-sm font-bold text-cyan-400 tracking-widest uppercase theme-text-glow-cyan">Repository Analysis Report</span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight break-all">
                 {report.repoOwner} / {report.repoName}
               </h1>
-              <p className="text-sm text-slate-400 max-w-2xl">{report.description || 'No description provided for this repository.'}</p>
+              <p className="text-base text-slate-300 max-w-2xl leading-relaxed">{report.description || 'No description provided for this repository.'}</p>
             </div>
             
             {/* Quick Actions */}
@@ -131,44 +131,44 @@ export default function Results() {
           </div>
 
           {/* Quick Stats Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-slate-800/50">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-8 pt-8 border-t border-slate-800/50">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-indigo-500/10 rounded-lg text-indigo-400">
-                <Star className="h-5 w-5" />
+              <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 shadow-md shadow-cyan-500/5">
+                <Star className="h-6 w-6" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs text-slate-500">Stars</span>
-                <span className="text-sm font-bold text-white">{report.starsCount ?? 0}</span>
+                <span className="text-sm font-medium text-slate-400">Stars</span>
+                <span className="text-lg font-black text-white">{report.starsCount ?? 0}</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-purple-500/10 rounded-lg text-purple-400">
-                <GitFork className="h-5 w-5" />
+              <div className="p-3 bg-purple-500/10 rounded-xl text-purple-400 shadow-md shadow-purple-500/5">
+                <GitFork className="h-6 w-6" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs text-slate-500">Forks</span>
-                <span className="text-sm font-bold text-white">{report.forksCount ?? 0}</span>
+                <span className="text-sm font-medium text-slate-400">Forks</span>
+                <span className="text-lg font-black text-white">{report.forksCount ?? 0}</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-blue-500/10 rounded-lg text-blue-400">
-                <Eye className="h-5 w-5" />
+              <div className="p-3 bg-sky-500/10 rounded-xl text-sky-400 shadow-md shadow-sky-500/5">
+                <Eye className="h-6 w-6" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs text-slate-500">Watchers</span>
-                <span className="text-sm font-bold text-white">{report.watchersCount ?? 0}</span>
+                <span className="text-sm font-medium text-slate-400">Watchers</span>
+                <span className="text-lg font-black text-white">{report.watchersCount ?? 0}</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-emerald-500/10 rounded-lg text-emerald-400">
-                <Award className="h-5 w-5" />
+              <div className="p-3 bg-emerald-500/10 rounded-xl text-emerald-400 shadow-md shadow-emerald-500/5">
+                <Award className="h-6 w-6" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs text-slate-500">License</span>
-                <span className="text-sm font-bold text-white truncate max-w-[120px]">{report.licenseName || 'None'}</span>
+                <span className="text-sm font-medium text-slate-400">License</span>
+                <span className="text-lg font-black text-white truncate max-w-[120px]">{report.licenseName || 'None'}</span>
               </div>
             </div>
           </div>
@@ -181,9 +181,9 @@ export default function Results() {
           <div className="lg:col-span-2 space-y-8">
             
             {/* Scores Overview Card */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800/80 bg-slate-900/40 backdrop-blur-md">
-              <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                <Award className="text-indigo-400 h-5 w-5" />
+            <div className="layout-highlight-panel p-6 sm:p-8 rounded-3xl backdrop-blur-md">
+              <h3 className="text-xl font-extrabold text-white mb-6 flex items-center gap-2">
+                <Award className="text-cyan-400 h-6 w-6" />
                 Score Summary
               </h3>
               <div className="flex flex-col sm:flex-row items-center justify-around gap-8 py-4">
@@ -201,98 +201,98 @@ export default function Results() {
             </div>
 
             {/* Structure Validation Details */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800/80 bg-slate-900/40 backdrop-blur-md">
-              <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                <FileText className="text-indigo-400 h-5 w-5" />
+            <div className="layout-highlight-panel p-6 sm:p-8 rounded-3xl backdrop-blur-md">
+              <h3 className="text-xl font-extrabold text-white mb-6 flex items-center gap-2">
+                <FileText className="text-cyan-400 h-6 w-6" />
                 Project Structure Validation
               </h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Found Files */}
                 <div className="space-y-3">
-                  <span className="text-xs font-semibold text-emerald-400 tracking-wider uppercase flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4" />
+                  <span className="text-sm font-bold text-emerald-400 tracking-wider uppercase flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4.5 w-4.5" />
                     Found Files ({report.foundFiles?.length ?? 0})
                   </span>
                   {report.foundFiles?.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2.5">
                       {report.foundFiles.map((file) => (
-                        <span key={file} className="text-xs font-mono font-medium px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-950 text-slate-300">
+                        <span key={file} className="text-sm font-mono font-semibold px-3 py-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-200 shadow-md">
                           {file}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-500 italic">No structural files detected</p>
+                    <p className="text-sm text-slate-500 italic">No structural files detected</p>
                   )}
                 </div>
 
                 {/* Missing Files */}
                 <div className="space-y-3">
-                  <span className="text-xs font-semibold text-rose-400 tracking-wider uppercase flex items-center gap-1.5">
-                    <AlertTriangle className="h-4 w-4" />
+                  <span className="text-sm font-bold text-rose-400 tracking-wider uppercase flex items-center gap-1.5">
+                    <AlertTriangle className="h-4.5 w-4.5" />
                     Missing Files ({report.missingFiles?.length ?? 0})
                   </span>
                   {report.missingFiles?.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2.5">
                       {report.missingFiles.map((file) => (
-                        <span key={file} className="text-xs font-mono font-medium px-2.5 py-1.5 rounded-lg border border-rose-500/10 bg-rose-500/5 text-rose-300">
+                        <span key={file} className="text-sm font-mono font-semibold px-3 py-2 rounded-xl border border-rose-500/10 bg-rose-500/5 text-rose-300 shadow-md">
                           {file}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-500 italic">No missing files detected</p>
+                    <p className="text-sm text-slate-500 italic">No missing files detected</p>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Documentation Analysis Details */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800/80 bg-slate-900/40 backdrop-blur-md">
-              <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                <BookOpen className="text-indigo-400 h-5 w-5" />
+            <div className="layout-highlight-panel p-6 sm:p-8 rounded-3xl backdrop-blur-md">
+              <h3 className="text-xl font-extrabold text-white mb-6 flex items-center gap-2">
+                <BookOpen className="text-cyan-400 h-6 w-6" />
                 README Documentation Analysis
               </h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Found Sections */}
                 <div className="space-y-3">
-                  <span className="text-xs font-semibold text-emerald-400 tracking-wider uppercase flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4" />
+                  <span className="text-sm font-bold text-emerald-400 tracking-wider uppercase flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4.5 w-4.5" />
                     Found Sections ({report.foundReadmeSections?.length ?? 0})
                   </span>
                   {report.foundReadmeSections?.length > 0 ? (
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5">
                       {report.foundReadmeSections.map((section) => (
-                        <li key={section} className="text-xs text-slate-300 flex items-center gap-2">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                        <li key={section} className="text-sm text-slate-200 flex items-center gap-2.5">
+                          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                           {section}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-xs text-slate-500 italic">No sections detected (or README is missing)</p>
+                    <p className="text-sm text-slate-500 italic">No sections detected (or README is missing)</p>
                   )}
                 </div>
 
                 {/* Missing Sections */}
                 <div className="space-y-3">
-                  <span className="text-xs font-semibold text-rose-400 tracking-wider uppercase flex items-center gap-1.5">
-                    <AlertTriangle className="h-4 w-4" />
+                  <span className="text-sm font-bold text-rose-400 tracking-wider uppercase flex items-center gap-1.5">
+                    <AlertTriangle className="h-4.5 w-4.5" />
                     Missing Sections ({report.missingReadmeSections?.length ?? 0})
                   </span>
                   {report.missingReadmeSections?.length > 0 ? (
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5">
                       {report.missingReadmeSections.map((section) => (
-                        <li key={section} className="text-xs text-slate-400 flex items-center gap-2">
-                          <AlertTriangle className="h-3.5 w-3.5 text-rose-400" />
+                        <li key={section} className="text-sm text-slate-300 flex items-center gap-2.5">
+                          <AlertTriangle className="h-4 w-4 text-rose-400" />
                           {section}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-xs text-slate-500 italic">No missing README sections detected</p>
+                    <p className="text-sm text-slate-500 italic">No missing README sections detected</p>
                   )}
                 </div>
               </div>
@@ -304,51 +304,61 @@ export default function Results() {
           <div className="space-y-8">
             
             {/* Activity Summary */}
-            <div className="glass-panel p-6 rounded-3xl border border-slate-800/80 bg-slate-900/40 backdrop-blur-md">
-              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                <Clock className="text-indigo-400 h-4.5 w-4.5" />
+            <div className="layout-highlight-panel p-6 rounded-3xl backdrop-blur-md">
+              <h3 className="text-lg font-extrabold text-white mb-4 flex items-center gap-2">
+                <Clock className="text-cyan-400 h-5 w-5" />
                 Repository Activity
               </h3>
               <div className="space-y-4">
-                <div className="flex justify-between items-center py-2.5 border-b border-slate-800/40">
-                  <span className="text-xs text-slate-400">Primary Language</span>
-                  <span className="text-xs font-semibold text-white px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20">{report.primaryLanguage || 'Unknown'}</span>
+                <div className="flex justify-between items-start py-2.5 border-b border-slate-800/40">
+                  <span className="text-sm text-slate-300 mt-1">Languages Used</span>
+                  <div className="flex flex-wrap gap-1.5 justify-end max-w-[200px]">
+                    {report.primaryLanguage ? (
+                      report.primaryLanguage.split(', ').map((lang) => (
+                        <span key={lang} className="text-xs font-bold text-white px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/20">
+                          {lang}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-sm font-semibold text-slate-500">Unknown</span>
+                    )}
+                  </div>
                 </div>
                 <div className="flex justify-between items-center py-2.5 border-b border-slate-800/40">
-                  <span className="text-xs text-slate-400">Last Commit Date</span>
-                  <span className="text-xs font-semibold text-white">{formatDate(report.lastCommitDate)}</span>
+                  <span className="text-sm text-slate-300">Last Commit Date</span>
+                  <span className="text-sm font-bold text-white">{formatDate(report.lastCommitDate)}</span>
                 </div>
                 <div className="flex justify-between items-center py-2.5 border-b border-slate-800/40">
-                  <span className="text-xs text-slate-400">Created Date</span>
-                  <span className="text-xs font-semibold text-white">{formatDate(report.createdDate)}</span>
+                  <span className="text-sm text-slate-300">Created Date</span>
+                  <span className="text-sm font-bold text-white">{formatDate(report.createdDate)}</span>
                 </div>
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="text-xs text-slate-400">Last Updated (GitHub)</span>
-                  <span className="text-xs font-semibold text-white">{formatDate(report.lastUpdatedDate)}</span>
+                  <span className="text-sm text-slate-300">Last Updated (GitHub)</span>
+                  <span className="text-sm font-bold text-white">{formatDate(report.lastUpdatedDate)}</span>
                 </div>
               </div>
             </div>
 
             {/* Recommendations Module */}
-            <div className="glass-panel p-6 rounded-3xl border border-slate-800/80 bg-slate-900/40 backdrop-blur-md">
-              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                <Lightbulb className="text-indigo-400 h-4.5 w-4.5" />
+            <div className="layout-highlight-panel p-6 rounded-3xl backdrop-blur-md">
+              <h3 className="text-lg font-extrabold text-white mb-4 flex items-center gap-2">
+                <Lightbulb className="text-cyan-400 h-5 w-5" />
                 Recommendations Engine
               </h3>
               
               {report.recommendations?.length > 0 ? (
-                <div className="space-y-3">
+                <div className="space-y-3.5">
                   {report.recommendations.map((recommendation, index) => (
-                    <div key={index} className="flex gap-2.5 p-3 rounded-xl border border-amber-500/10 bg-amber-500/5 text-slate-300 text-xs leading-relaxed">
-                      <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                    <div key={index} className="flex gap-3 p-4 rounded-xl border border-amber-500/20 bg-amber-500/5 text-slate-200 text-sm leading-relaxed shadow-sm hover:border-amber-500/35 transition-all">
+                      <ShieldCheck className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
                       <span>{recommendation}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-6 text-slate-500">
-                  <CheckCircle2 className="h-8 w-8 text-emerald-500 mx-auto mb-2" />
-                  <p className="text-xs">Your repository matches all checklist items perfectly! No recommendations needed.</p>
+                <div className="text-center py-6 text-slate-400">
+                  <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto mb-2" />
+                  <p className="text-sm">Your repository matches all checklist items perfectly! No recommendations needed.</p>
                 </div>
               )}
             </div>

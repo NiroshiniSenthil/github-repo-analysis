@@ -13,6 +13,19 @@ export default function Admin() {
   const [error, setError] = useState('');
   const [actionLoading, setActionLoading] = useState(null);
 
+  // Custom modal states
+  const [confirmModal, setConfirmModal] = useState({
+    isOpen: false,
+    title: '',
+    message: '',
+    onConfirm: null,
+  });
+  const [alertModal, setAlertModal] = useState({
+    isOpen: false,
+    title: '',
+    message: '',
+  });
+
   const fetchStats = async () => {
     try {
       const response = await API.get('/admin/stats');
@@ -65,41 +78,63 @@ export default function Admin() {
     fetchLogs(searchQuery);
   };
 
-  const handleDeleteUser = async (userId) => {
+  const handleDeleteUserClick = (userId) => {
     const adminEmail = localStorage.getItem('email');
     const user = usersList.find(u => u.id === userId);
 
     if (user?.email === adminEmail) {
-      alert('You cannot delete your own logged-in admin account.');
+      setAlertModal({
+        isOpen: true,
+        title: 'Action Restrained',
+        message: 'You cannot delete your own logged-in admin account.',
+      });
       return;
     }
 
-    if (!window.confirm(`Are you sure you want to delete user ${user?.fullName}? This will also delete ALL their repository analysis history records.`)) {
-      return;
-    }
+    setConfirmModal({
+      isOpen: true,
+      title: 'Delete User Account',
+      message: `Are you sure you want to delete user ${user?.fullName}? This will also delete ALL their repository analysis history records.`,
+      onConfirm: () => executeDeleteUser(userId),
+    });
+  };
 
+  const executeDeleteUser = async (userId) => {
     setActionLoading(userId);
     try {
       await API.delete(`/admin/users/${userId}`);
       setUsersList(usersList.filter(u => u.id !== userId));
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to delete user.');
+      setAlertModal({
+        isOpen: true,
+        title: 'Error Deleting User',
+        message: err.response?.data?.message || 'Failed to delete user.',
+      });
     } finally {
       setActionLoading(null);
     }
   };
 
-  const handleDeleteLog = async (logId) => {
-    if (!window.confirm('Are you sure you want to delete this repository analysis record permanently?')) {
-      return;
-    }
+  const handleDeleteLogClick = (logId) => {
+    setConfirmModal({
+      isOpen: true,
+      title: 'Delete History Log',
+      message: 'Are you sure you want to delete this repository analysis record permanently?',
+      onConfirm: () => executeDeleteLog(logId),
+    });
+  };
 
+  const executeDeleteLog = async (logId) => {
     setActionLoading(logId);
     try {
       await API.delete(`/admin/history/${logId}`);
       setGlobalLogs(globalLogs.filter(log => log.id !== logId));
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to delete record.');
+      setAlertModal({
+        isOpen: true,
+        title: 'Error Deleting Log',
+        message: err.response?.data?.message || 'Failed to delete record.',
+      });
     } finally {
       setActionLoading(null);
     }
@@ -121,7 +156,7 @@ export default function Admin() {
         
         {/* Header */}
         <div className="flex items-center gap-3 border-b border-slate-900 pb-6 mb-8">
-          <div className="p-3 bg-indigo-500/10 rounded-2xl text-indigo-400">
+          <div className="p-3 bg-cyan-500/10 rounded-2xl text-cyan-400">
             <Shield className="h-6 w-6" />
           </div>
           <div>
@@ -142,7 +177,7 @@ export default function Admin() {
           <button
             onClick={() => setActiveTab('stats')}
             className={`flex items-center gap-1.5 px-4 py-3 border-b-2 font-medium text-sm transition-all ${
-              activeTab === 'stats' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'
+              activeTab === 'stats' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
             <BarChart3 className="h-4 w-4" />
@@ -151,7 +186,7 @@ export default function Admin() {
           <button
             onClick={() => setActiveTab('users')}
             className={`flex items-center gap-1.5 px-4 py-3 border-b-2 font-medium text-sm transition-all ${
-              activeTab === 'users' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'
+              activeTab === 'users' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
             <Users className="h-4 w-4" />
@@ -160,7 +195,7 @@ export default function Admin() {
           <button
             onClick={() => setActiveTab('logs')}
             className={`flex items-center gap-1.5 px-4 py-3 border-b-2 font-medium text-sm transition-all ${
-              activeTab === 'logs' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'
+              activeTab === 'logs' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
             <List className="h-4 w-4" />
@@ -171,7 +206,7 @@ export default function Admin() {
         {/* Tab Contents */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin mb-4" />
+            <div className="w-10 h-10 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin mb-4" />
             <p className="text-slate-400 text-sm">Fetching tab details...</p>
           </div>
         ) : (
@@ -181,22 +216,22 @@ export default function Admin() {
               <div className="space-y-8 animate-fade-in">
                 {/* Stats Counters Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  <div className="glass-panel p-6 rounded-2xl border border-slate-800">
+                  <div className="layout-highlight-panel p-6 rounded-2xl">
                     <span className="text-xs text-slate-500 uppercase font-semibold tracking-wider">Total Users</span>
                     <h3 className="text-3xl font-extrabold text-white mt-2">{stats.totalUsers}</h3>
                   </div>
 
-                  <div className="glass-panel p-6 rounded-2xl border border-slate-800">
+                  <div className="layout-highlight-panel p-6 rounded-2xl">
                     <span className="text-xs text-slate-500 uppercase font-semibold tracking-wider">Total Repository Scans</span>
                     <h3 className="text-3xl font-extrabold text-white mt-2">{stats.totalAnalyses}</h3>
                   </div>
 
-                  <div className="glass-panel p-6 rounded-2xl border border-slate-800">
+                  <div className="layout-highlight-panel p-6 rounded-2xl">
                     <span className="text-xs text-slate-500 uppercase font-semibold tracking-wider">Avg Structure Score</span>
-                    <h3 className="text-3xl font-extrabold text-indigo-400 mt-2">{stats.avgStructureScore}%</h3>
+                    <h3 className="text-3xl font-extrabold text-cyan-400 mt-2 theme-text-glow-cyan">{stats.avgStructureScore}%</h3>
                   </div>
 
-                  <div className="glass-panel p-6 rounded-2xl border border-slate-800">
+                  <div className="layout-highlight-panel p-6 rounded-2xl">
                     <span className="text-xs text-slate-500 uppercase font-semibold tracking-wider">Avg Documentation Score</span>
                     <h3 className="text-3xl font-extrabold text-purple-400 mt-2">{stats.avgDocumentationScore}%</h3>
                   </div>
@@ -205,7 +240,7 @@ export default function Admin() {
                 {/* Aggregated Breakdowns */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Language Distribution */}
-                  <div className="glass-panel p-6 rounded-2xl border border-slate-800">
+                  <div className="layout-highlight-panel p-6 rounded-2xl">
                     <h3 className="text-base font-bold text-white mb-6">Top Languages Analyzed</h3>
                     {Object.keys(stats.languageStats || {}).length > 0 ? (
                       <div className="space-y-4">
@@ -218,7 +253,7 @@ export default function Admin() {
                                 <span className="text-slate-500">{count} scans ({percentage}%)</span>
                               </div>
                               <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-900">
-                                <div className="bg-indigo-500 h-full rounded-full" style={{ width: `${percentage}%` }} />
+                                <div className="bg-cyan-500 h-full rounded-full shadow-[0_0_8px_rgba(6,182,212,0.5)]" style={{ width: `${percentage}%` }} />
                               </div>
                             </div>
                           );
@@ -230,7 +265,7 @@ export default function Admin() {
                   </div>
 
                   {/* Status Distribution */}
-                  <div className="glass-panel p-6 rounded-2xl border border-slate-800">
+                  <div className="layout-highlight-panel p-6 rounded-2xl">
                     <h3 className="text-base font-bold text-white mb-6">Repository Status Distribution</h3>
                     {Object.keys(stats.statusStats || {}).length > 0 ? (
                       <div className="space-y-4">
@@ -264,7 +299,7 @@ export default function Admin() {
 
             {/* USERS TAB */}
             {activeTab === 'users' && (
-              <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden animate-fade-in">
+              <div className="layout-highlight-panel rounded-2xl overflow-hidden animate-fade-in">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
@@ -284,7 +319,7 @@ export default function Admin() {
                           <td className="p-4 font-mono text-xs">{user.email}</td>
                           <td className="p-4">
                             <span className={`text-[10px] px-2 py-0.5 rounded border ${
-                              user.role === 'ROLE_ADMIN' ? 'text-indigo-400 border-indigo-500/20 bg-indigo-500/5' : 'text-slate-400 border-slate-800'
+                              user.role === 'ROLE_ADMIN' ? 'text-cyan-400 border-cyan-500/20 bg-cyan-500/5 theme-glow-cyan' : 'text-slate-400 border-slate-800'
                             }`}>
                               {user.role.replace('ROLE_', '')}
                             </span>
@@ -293,7 +328,7 @@ export default function Admin() {
                           <td className="p-4 text-center font-bold">{user.totalAnalyses}</td>
                           <td className="p-4 text-center">
                             <button
-                              onClick={() => handleDeleteUser(user.id)}
+                              onClick={() => handleDeleteUserClick(user.id)}
                               disabled={actionLoading === user.id}
                               className="p-2 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors disabled:opacity-50"
                               title="Delete User"
@@ -326,25 +361,25 @@ export default function Admin() {
                         }
                       }}
                       placeholder="Search email, repo name, owner..."
-                      className="w-full bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl pl-10 pr-4 py-2 text-white outline-none transition-all placeholder:text-slate-600 text-sm"
+                      className="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 rounded-xl pl-10 pr-4 py-2 text-white outline-none transition-all placeholder:text-slate-600 text-sm"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="bg-indigo-600 hover:bg-indigo-500 px-5 py-2 rounded-xl text-sm font-medium text-white transition-colors"
+                    className="bg-cyan-600 hover:bg-purple-600 px-5 py-2 rounded-xl text-sm font-medium text-white transition-colors hover:shadow-lg hover:shadow-purple-500/20"
                   >
                     Filter Logs
                   </button>
                 </form>
 
                 {/* Logs Table */}
-                <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div className="layout-highlight-panel rounded-2xl overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-slate-800 bg-slate-900/40 text-xs font-bold text-slate-400 uppercase tracking-wider">
                           <th className="p-4">Owner / Repo Name</th>
-                          <th className="p-4">Language</th>
+                          <th className="p-4">Languages</th>
                           <th className="p-4 text-center">Structure</th>
                           <th className="p-4 text-center">Docs</th>
                           <th className="p-4 text-center">Status</th>
@@ -361,11 +396,19 @@ export default function Admin() {
                                 <span className="text-[10px] text-slate-500 break-all">{log.repoUrl}</span>
                               </div>
                             </td>
-                            <td className="p-4">
-                              <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
-                                {log.primaryLanguage || 'Unknown'}
-                              </span>
-                            </td>
+                             <td className="p-4">
+                               <div className="flex flex-wrap gap-1 max-w-[150px]">
+                                 {log.primaryLanguage ? (
+                                   log.primaryLanguage.split(', ').map((lang) => (
+                                     <span key={lang} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
+                                       {lang}
+                                     </span>
+                                   ))
+                                 ) : (
+                                   <span className="text-[10px] text-slate-500 font-mono">Unknown</span>
+                                 )}
+                               </div>
+                             </td>
                             <td className="p-4 text-center font-semibold text-white">{log.structureScore}%</td>
                             <td className="p-4 text-center font-semibold text-white">{log.documentationScore}%</td>
                             <td className="p-4 text-center">
@@ -380,7 +423,7 @@ export default function Admin() {
                             <td className="p-4 text-xs text-slate-500">{formatDate(log.analyzedAt)}</td>
                             <td className="p-4 text-center">
                               <button
-                                onClick={() => handleDeleteLog(log.id)}
+                                onClick={() => handleDeleteLogClick(log.id)}
                                 disabled={actionLoading === log.id}
                                 className="p-2 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors disabled:opacity-50"
                                 title="Delete Log Record"
@@ -405,6 +448,65 @@ export default function Admin() {
         )}
 
       </div>
+
+      {/* Custom Confirmation Modal */}
+      {confirmModal.isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-md border border-slate-800 bg-slate-900 rounded-2xl shadow-2xl p-6 relative">
+            <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <AlertCircle className="text-cyan-400 h-5 w-5 animate-pulse" />
+              {confirmModal.title || 'Confirm Action'}
+            </h3>
+            <p className="text-sm text-slate-300 my-4 leading-relaxed">
+              {confirmModal.message}
+            </p>
+            <div className="flex justify-end gap-3 mt-6">
+              <button
+                type="button"
+                onClick={() => setConfirmModal({ ...confirmModal, isOpen: false })}
+                className="px-4 py-2 border border-slate-800 hover:border-slate-700 text-sm font-medium text-slate-300 hover:text-white rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (confirmModal.onConfirm) confirmModal.onConfirm();
+                  setConfirmModal({ ...confirmModal, isOpen: false });
+                }}
+                className="bg-cyan-600 hover:bg-purple-600 px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Alert Modal */}
+      {alertModal.isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-md border border-slate-800 bg-slate-900 rounded-2xl shadow-2xl p-6 relative">
+            <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <AlertCircle className="text-rose-500 h-5 w-5" />
+              {alertModal.title || 'Notification'}
+            </h3>
+            <p className="text-sm text-slate-300 my-4 leading-relaxed">
+              {alertModal.message}
+            </p>
+            <div className="flex justify-end mt-6">
+              <button
+                type="button"
+                onClick={() => setAlertModal({ ...alertModal, isOpen: false })}
+                className="bg-cyan-600 hover:bg-purple-600 px-5 py-2 rounded-lg text-sm font-medium text-white transition-colors"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

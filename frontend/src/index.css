@@ -9,30 +9,59 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #090d16;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4f46e5;
+  background: #0052cc; /* cyberblue-600 */
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6366f1;
+  background: #0066ff; /* cyberblue-500 */
 }
 
 /* Glassmorphism Styles */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.45); /* #0f172a base with transparency */
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08); /* Softer highlight border */
+  background: rgba(9, 13, 22, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 102, 255, 0.15); /* cyber blue border highlight */
 }
 
 .glass-panel-hover:hover {
-  background: rgba(15, 23, 42, 0.65);
-  border-color: rgba(99, 102, 241, 0.4); /* Softer indigo border glow on hover */
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.1);
+  background: rgba(9, 13, 22, 0.8);
+  border-color: rgba(0, 102, 255, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 102, 255, 0.2);
+}
+
+/* Glowing theme utilities */
+.theme-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 102, 255, 0.35), 0 0 30px rgba(0, 102, 255, 0.15);
+}
+
+.theme-glow-purple {
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.35), 0 0 30px rgba(168, 85, 247, 0.15);
+}
+
+.theme-text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 102, 255, 0.6), 0 0 20px rgba(0, 102, 255, 0.3);
+}
+
+.theme-text-glow-purple {
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.layout-highlight-panel {
+  border: 1px solid rgba(0, 102, 255, 0.22);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 102, 255, 0.1), inset 0 0 12px rgba(0, 102, 255, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.layout-highlight-panel:hover {
+  border-color: rgba(168, 85, 247, 0.45);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(168, 85, 247, 0.25), 0 0 50px rgba(0, 102, 255, 0.15);
+  transform: translateY(-2px);
 }
 
 /* Pinterest Swap UI transitions */
@@ -56,4 +85,131 @@
 
 .pinterest-card-back {
   transform: rotateY(180deg);
+}
+
+/* Robot Assistant Keyframes & Classes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-blink {
+  animation: blink 4s infinite;
+  transform-origin: center;
+}
+
+@keyframes wave-left {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+.animate-wave-left {
+  animation: wave-left 2s ease-in-out infinite;
+  transform-origin: 40px 100px;
+}
+
+@keyframes wave-right {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-wave-right {
+  animation: wave-right 2s ease-in-out infinite;
+  transform-origin: 160px 100px;
+}
+
+/* Git Branch Tree Keyframes & Classes */
+@keyframes radar {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-radar-1 {
+  animation: radar 3s linear infinite;
+  transform-origin: 40px 35px;
+}
+
+.animate-radar-2 {
+  animation: radar 3s linear infinite;
+  animation-delay: 1.5s;
+  transform-origin: 40px 35px;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-dash {
+  animation: dash 2s linear infinite;
+}
+
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  70%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  transform-origin: 40px 35px;
+}
+
+/* Pinterest-Style Masonry Marquee Keyframes & Classes */
+@keyframes marquee-up {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-33.33%); }
+}
+
+@keyframes marquee-down {
+  0% { transform: translateY(-33.33%); }
+  100% { transform: translateY(0); }
+}
+
+.animate-marquee-up {
+  animation: marquee-up 40s linear infinite;
+}
+
+.animate-marquee-down {
+  animation: marquee-down 40s linear infinite;
 }
